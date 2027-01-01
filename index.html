@@ -35,7 +35,7 @@ body { background: #0f172a; color: #f8fafc; padding: 15px; padding-bottom: 95px;
 .nav { position: fixed; bottom: 0; left: 0; right: 0; background: #1e293b; border-top: 1px solid #334155; display: flex; justify-content: space-around; align-items: center; height: 65px; z-index: 50; }
 .nav div { color: #94a3b8; font-size: 11px; text-align: center; padding: 5px; }
 .nav div.on { color: #3b82f6; font-weight: 700; }
-.plus { background: #ef4444; color: #fff; width: 54px; height: 54px; border-radius: 16px; border: none; font-size: 30px; font-weight: 700; margin-top: -22px; box-shadow: 0 4px 12px rgba(239,68,68,0.5); }
+.plus { background: #ef4444; color: #fff; width: 54px; height: 54px; border-radius: 16px; border: none; font-size: 30px; font-weight: 700; margin-top: -22px; }
 .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88); z-index: 99; padding: 14px; overflow-y: auto; }
 .box { background: #1e293b; border-radius: 16px; padding: 16px; max-width: 440px; margin: 10px auto; border: 1px solid #334155; }
 .fg { margin-bottom: 10px; }
@@ -47,38 +47,17 @@ body { background: #0f172a; color: #f8fafc; padding: 15px; padding-bottom: 95px;
 </style>
 </head>
 <body>
-
-<div class="header">
-  <h1>BEKPRINT SAMARQAND</h1>
-  <p>Tashqi va ichki reklama agentligi</p>
-</div>
-
-<div class="admin">
-  <div style="font-size:24px;">🏢</div>
-  <div>
-    <div style="font-weight:700;font-size:14px;">ADMINISTRATOR <span class="badge">PRO</span></div>
-    <div style="font-size:12px;color:#94a3b8;" id="uname">Rahbar kabineti</div>
-  </div>
-</div>
-
+<div class="header"><h1>BEKPRINT SAMARQAND</h1><p>Tashqi va ichki reklama agentligi</p></div>
+<div class="admin"><div style="font-size:24px;">🏢</div><div><div style="font-weight:700;font-size:14px;">ADMINISTRATOR <span class="badge">PRO</span></div><div style="font-size:12px;color:#94a3b8;" id="uname">Rahbar kabineti</div></div></div>
 <div class="grid">
   <div class="card"><div class="val" style="color:#10b981" id="sAct">0</div><div class="lbl">Faol buyurtma</div></div>
   <div class="card"><div class="val" style="color:#3b82f6" id="sDone">0</div><div class="lbl">Bajarilgan</div></div>
   <div class="card"><div class="val" id="sRev">0 so'm</div><div class="lbl">Umumiy aylanma</div></div>
   <div class="card"><div class="val" style="color:#10b981" id="sProf">0 so'm</div><div class="lbl">Sof foyda</div></div>
 </div>
-
-<div class="debt-box">
-  <small>MIJOZLAR QARZI (OLINISHI KERAK)</small>
-  <div id="sDebt">0 so'm</div>
-</div>
-
-<div class="sec-head">
-  <span>Buyurtmalar ro'yxati</span>
-  <span style="color:#3b82f6;font-size:12px;" onclick="wipeAll()">Tozalash</span>
-</div>
+<div class="debt-box"><small>MIJOZLAR QARZI</small><div id="sDebt">0 so'm</div></div>
+<div class="sec-head"><span>Buyurtmalar</span><span style="color:#3b82f6;font-size:12px;" onclick="wipeAll()">Tozalash</span></div>
 <div id="list"></div>
-
 <div class="nav">
   <div class="on" onclick="setTab('all',this)">🏠<br>Asosiy</div>
   <div onclick="setTab('active',this)">⏳<br>Jarayonda</div>
@@ -86,74 +65,35 @@ body { background: #0f172a; color: #f8fafc; padding: 15px; padding-bottom: 95px;
   <div onclick="setTab('debt',this)">💳<br>Qarzdorlar</div>
   <div onclick="setTab('done',this)">✅<br>Tayyor</div>
 </div>
-
 <div class="modal" id="mBox">
   <div class="box">
-    <div style="display:flex;justify-content:space-between;margin-bottom:12px;">
-      <b>Yangi buyurtma</b>
-      <span style="font-size:20px;padding:0 6px;" onclick="hideM()">✕</span>
-    </div>
-    <div class="fg">
-      <label>Mijoz ismi / Do'kon nomi</label>
-      <input type="text" id="inClient" placeholder="Masalan: Baraka Market">
-    </div>
-    <div class="fg">
-      <label>Reklama xizmati turi</label>
-      <select id="inServ">
-        <option>Banner chop etish</option>
-        <option>Orakal (yopishqoq)</option>
-        <option>Bo'rtma harflar (LightBox)</option>
-        <option>Stender / Tablichka</option>
-        <option>Montaj va o'rnatish</option>
-      </select>
+    <div style="display:flex;justify-content:space-between;margin-bottom:12px;"><b>Yangi buyurtma</b><span style="font-size:20px;padding:0 6px;" onclick="hideM()">✕</span></div>
+    <div class="fg"><label>Mijoz ismi / Do'kon</label><input type="text" id="inClient" placeholder="Baraka Market"></div>
+    <div class="fg"><label>Xizmat turi</label><select id="inServ"><option>Banner chop etish</option><option>Orakal</option><option>Bo'rtma harflar</option><option>Stender / Tablichka</option><option>Montaj ishlari</option></select></div>
+    <div class="r2">
+      <div class="fg"><label>Eni (m)</label><input type="number" step="0.1" id="inW" value="1" oninput="calc()"></div>
+      <div class="fg"><label>Bo'yi (m)</label><input type="number" step="0.1" id="inH" value="1" oninput="calc()"></div>
     </div>
     <div class="r2">
-      <div class="fg"><label>Eni (metr)</label><input type="number" step="0.1" id="inW" value="1" oninput="calc()"></div>
-      <div class="fg"><label>Bo'yi (metr)</label><input type="number" step="0.1" id="inH" value="1" oninput="calc()"></div>
+      <div class="fg"><label>1 m² narxi</label><input type="number" id="inP" value="50000" oninput="calc()"></div>
+      <div class="fg"><label>Xarajat (tannarx)</label><input type="number" id="inC" value="25000" oninput="calc()"></div>
     </div>
-    <div class="r2">
-      <div class="fg"><label>1 m² narxi (so'm)</label><input type="number" id="inP" value="50000" oninput="calc()"></div>
-      <div class="fg"><label>Xarajat (material/usta)</label><input type="number" id="inC" value="25000" oninput="calc()"></div>
-    </div>
-    <div class="fg">
-      <label>Mijoz bergan avans (so'm)</label>
-      <input type="number" id="inPaid" value="0" oninput="calc()">
-    </div>
+    <div class="fg"><label>Berilgan avans</label><input type="number" id="inPaid" value="0" oninput="calc()"></div>
     <div class="prev" id="pBox">Hajmi: 1.00 m² | Jami: 50 000 so'm</div>
-    <button type="button" class="save" onclick="addOrd()">Buyurtmani saqlash</button>
+    <button type="button" class="save" onclick="addOrd()">Saqlash</button>
   </div>
 </div>
-
 <script>
 var tg = window.Telegram && window.Telegram.WebApp;
-if (tg) {
-  tg.ready();
-  tg.expand();
-  if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
-    document.getElementById('uname').innerText = tg.initDataUnsafe.user.first_name + " (Rahbar)";
-  }
-}
-
+if (tg) { tg.ready(); tg.expand(); }
 var db = [];
 try { db = JSON.parse(localStorage.getItem('bp_db')) || []; } catch(e) { db = []; }
 var tab = 'all';
 
-function saveDb() {
-  try { localStorage.setItem('bp_db', JSON.stringify(db)); } catch(e) {}
-}
-
-function fmt(n) {
-  return Math.round(Number(n) || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so'm";
-}
-
-function showM() {
-  document.getElementById('mBox').style.display = 'block';
-  calc();
-}
-
-function hideM() {
-  document.getElementById('mBox').style.display = 'none';
-}
+function saveDb() { try { localStorage.setItem('bp_db', JSON.stringify(db)); } catch(e) {} }
+function fmt(n) { return Math.round(Number(n) || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so'm"; }
+function showM() { document.getElementById('mBox').style.display = 'block'; calc(); }
+function hideM() { document.getElementById('mBox').style.display = 'none'; }
 
 function calc() {
   var w = parseFloat(document.getElementById('inW').value) || 0;
@@ -163,11 +103,7 @@ function calc() {
   var paid = parseFloat(document.getElementById('inPaid').value) || 0;
   var sqm = (w * h).toFixed(2);
   var tot = Math.round(sqm * p);
-  var debt = tot - paid;
-  var prof = tot - c;
-  document.getElementById('pBox').innerHTML =
-    "Hajmi: <b>" + sqm + " m²</b> | Jami: <b>" + fmt(tot) + "</b><br>" +
-    "Qarz: <b style='color:#ef4444'>" + fmt(debt) + "</b> | Foyda: <b style='color:#10b981'>" + fmt(prof) + "</b>";
+  document.getElementById('pBox').innerHTML = "Hajmi: <b>" + sqm + " m²</b> | Jami: <b>" + fmt(tot) + "</b><br>Qarz: <b style='color:#ef4444'>" + fmt(tot - paid) + "</b> | Foyda: <b style='color:#10b981'>" + fmt(tot - c) + "</b>";
 }
 
 function addOrd() {
@@ -178,22 +114,8 @@ function addOrd() {
   var p = parseFloat(document.getElementById('inP').value) || 0;
   var c = parseFloat(document.getElementById('inC').value) || 0;
   var paid = parseFloat(document.getElementById('inPaid').value) || 0;
-  var sv = document.getElementById('inServ').value;
   var sqm = +(w * h).toFixed(2);
-  var tot = Math.round(sqm * p);
-
-  db.unshift({
-    id: Date.now(),
-    cl: cl,
-    sv: sv,
-    sz: w + "x" + h + "m (" + sqm + " m²)",
-    tot: tot,
-    c: c,
-    paid: paid,
-    st: 'active',
-    dt: new Date().toLocaleDateString('ru-RU')
-  });
-
+  db.unshift({ id: Date.now(), cl: cl, sv: document.getElementById('inServ').value, sz: w + "x" + h + "m (" + sqm + " m²)", tot: Math.round(sqm * p), c: c, paid: paid, st: 'active', dt: new Date().toLocaleDateString('ru-RU') });
   saveDb();
   document.getElementById('inClient').value = '';
   hideM();
@@ -201,19 +123,13 @@ function addOrd() {
 }
 
 function doneOrd(id) {
-  for (var i = 0; i < db.length; i++) {
-    if (db[i].id === id) db[i].st = 'done';
-  }
-  saveDb();
-  draw();
+  for (var i = 0; i < db.length; i++) if (db[i].id === id) db[i].st = 'done';
+  saveDb(); draw();
 }
 
 function payOrd(id) {
-  for (var i = 0; i < db.length; i++) {
-    if (db[i].id === id) db[i].paid = db[i].tot;
-  }
-  saveDb();
-  draw();
+  for (var i = 0; i < db.length; i++) if (db[i].id === id) db[i].paid = db[i].tot;
+  saveDb(); draw();
 }
 
 function setTab(t, el) {
@@ -225,11 +141,27 @@ function setTab(t, el) {
 }
 
 function wipeAll() {
-  if (confirm("Barcha ma'lumotlarni o'chirasizmi?")) {
-    db = [];
-    saveDb();
-    draw();
-  }
+  if (confirm("Barcha ma'lumotlarni o'chirasizmi?")) { db = []; saveDb(); draw(); }
 }
 
 function draw() {
+  var act = 0, dn = 0, rev = 0, prof = 0, dbt = 0, html = '';
+  for (var i = 0; i < db.length; i++) {
+    var o = db[i], d = o.tot - o.paid;
+    if (o.st === 'active') act++; else dn++;
+    rev += o.tot; prof += (o.tot - o.c);
+    if (d > 0) dbt += d;
+    if ((tab === 'active' && o.st !== 'active') || (tab === 'done' && o.st !== 'done') || (tab === 'debt' && d <= 0)) continue;
+    html += '<div class="item"><div class="item-top"><span>' + o.cl + '</span><span class="tag ' + (o.st === 'active' ? 'tag-act' : 'tag-done') + '">' + (o.st === 'active' ? 'Jarayonda' : 'Tayyor') + '</span></div><div class="item-mid">📌 ' + o.sv + ' — <b>' + o.sz + '</b><br>📅 ' + o.dt + ' | Foyda: <span style="color:#10b981">' + fmt(o.tot - o.c) + '</span></div><div class="item-bot"><span>Jami: <b>' + fmt(o.tot) + '</b></span><span style="color:' + (d > 0 ? '#ef4444' : '#10b981') + '">' + (d > 0 ? 'Qarz: ' + fmt(d) : "To'langan ✅") + '</span></div><div class="btns">' + (o.st === 'active' ? '<button class="b-green" onclick="doneOrd(' + o.id + ')">✓ Tayyor</button>' : '') + (d > 0 ? '<button class="b-gray" onclick="payOrd(' + o.id + ')">💵 Qarzni yopish</button>' : '') + '</div></div>';
+  }
+  document.getElementById('list').innerHTML = html || '<div style="text-align:center;color:#64748b;padding:25px;font-size:13px;">Buyurtmalar yo\'q. Pastdagi <b>+</b> tugmasini bosing.</div>';
+  document.getElementById('sAct').innerText = act;
+  document.getElementById('sDone').innerText = dn;
+  document.getElementById('sRev').innerText = fmt(rev);
+  document.getElementById('sProf').innerText = fmt(prof);
+  document.getElementById('sDebt').innerText = fmt(dbt);
+}
+draw();
+</script>
+</body>
+</html>
